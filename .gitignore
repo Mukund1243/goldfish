@@ -4,3 +4,4 @@
 app.log
 bin/
 obj/
+.DS_Store
