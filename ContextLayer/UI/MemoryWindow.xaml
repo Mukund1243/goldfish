@@ -1,0 +1,33 @@
+<Window x:Class="ContextLayer.UI.MemoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Context Layer — Memory" Width="720" Height="520"
+        Background="#1E1E1E" WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="12">
+        <TextBlock DockPanel.Dock="Top" Foreground="#7ED0C8" FontSize="16" FontWeight="Bold"
+                   Text="What's being collected (local only)"/>
+        <TextBlock DockPanel.Dock="Top" Foreground="#9A9A9A" FontSize="11" Margin="0,4,0,8"
+                   x:Name="PathText"/>
+        <Border DockPanel.Dock="Bottom" Background="#252526" Padding="10" Margin="0,10,0,0"
+                CornerRadius="6">
+            <StackPanel>
+                <TextBlock Foreground="#CFCFCF" FontSize="11" x:Name="ExclusionsText" TextWrapping="Wrap"/>
+                <Button x:Name="DeleteButton" Content="Delete all data" Width="140"
+                        HorizontalAlignment="Left" Margin="0,10,0,0" Padding="8,4"
+                        Background="#5A1E1E" Foreground="#F5F5F5" BorderBrush="#7A2A2A"
+                        Click="DeleteButton_Click"/>
+            </StackPanel>
+        </Border>
+        <ListView x:Name="Rows" Background="#252526" Foreground="#EAEAEA" BorderBrush="#3F3F46">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="App" Width="140" DisplayMemberBinding="{Binding App}"/>
+                    <GridViewColumn Header="Window title" Width="300" DisplayMemberBinding="{Binding Title}"/>
+                    <GridViewColumn Header="Chars" Width="70" DisplayMemberBinding="{Binding Chars}"/>
+                    <GridViewColumn Header="Seen" Width="60" DisplayMemberBinding="{Binding Count}"/>
+                    <GridViewColumn Header="Last seen" Width="120" DisplayMemberBinding="{Binding When}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </DockPanel>
+</Window>
